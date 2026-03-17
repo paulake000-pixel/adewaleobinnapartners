@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adewale & Obinna Partners - Business Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    h1 {
+      color: #C9A227;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      margin-bottom: 40px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .card-container {
+      display: flex;
+      gap: 60px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .business-card {
+      width: 400px;
+      height: 230px;
+      background: linear-gradient(145deg, #0F2137 0%, #0A1628 100%);
+      border-radius: 8px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(201, 162, 39, 0.2);
+      position: relative;
+      overflow: hidden;
+      perspective: 1000px;
+    }
+
+    .business-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #C9A227, transparent);
+    }
+
+    .card-content {
+      padding: 30px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-icon {
+      width: 45px;
+      height: 45px;
+      border: 2px solid #C9A227;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #C9A227;
+    }
+
+    .firm-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: #FFFFFF;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .firm-name span {
+      display: block;
+      font-size: 10px;
+      color: #C9A227;
+      letter-spacing: 4px;
+      margin-top: 2px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .info-section {
+      margin-top: auto;
+    }
+
+    .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .title {
+      font-size: 10px;
+      color: #C9A227;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .contact-info {
+      font-size: 11px;
+      color: #8899AA;
+      line-height: 1.8;
+    }
+
+    .contact-info span {
+      color: #C9A227;
+    }
+
+    .back-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-content {
+      text-align: center;
+    }
+
+    .back-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #C9A227;
+      margin-bottom: 8px;
+    }
+
+    .back-logo span {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      color: #FFFFFF;
+      letter-spacing: 5px;
+      margin-top: 4px;
+    }
+
+    .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      color: #8899AA;
+      font-style: italic;
+      margin-top: 20px;
+    }
+
+    .address {
+      font-size: 10px;
+      color: #667788;
+      margin-top: 25px;
+      line-height: 1.6;
+    }
+
+    .website {
+      font-size: 10px;
+      color: #C9A227;
+      margin-top: 10px;
+      letter-spacing: 1px;
+    }
+
+    .label {
+      color: #667788;
+      font-size: 9px;
+      letter-spacing: 1px;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Business Card</h1>
+
+  <div class="card-container">
+    <!-- Front -->
+    <div class="business-card">
+      <div class="card-content">
+        <div class="logo-section">
+          <div class="logo-icon">
+            <span>A&O</span>
+          </div>
+          <div class="firm-name">
+            Adewale & Obinna
+            <span>PARTNERS</span>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <div class="name">Dr. Adewale Adebayo, SAN</div>
+          <div class="title">Senior Partner</div>
+          <div class="contact-info">
+            <span>T:</span> +234 803 123 4567<br>
+            <span>E:</span> adebayo@adewaleobinna.com<br>
+            <span>A:</span> Plot 5, Victoria Island, Lagos
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back -->
+    <div class="business-card back-card">
+      <div class="card-content back-content">
+        <div class="back-logo">
+          A&O
+          <span>PARTNERS</span>
+        </div>
+        <div class="tagline">"Excellence in Legal Practice"</div>
+        <div class="address">
+          Adewale & Obinna Partners<br>
+          Plot 5, Block A, Victoria Island<br>
+          Lagos, Nigeria
+        </div>
+        <div class="website">
+          <span class="label">WWW.</span>adewaleobinna.com
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

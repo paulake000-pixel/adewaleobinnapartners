@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adewale & Obinna Partners - Office Signage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0f0f1a 100%);
+      min-height: 100vh;
+      padding: 40px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    h1 {
+      color: #C9A227;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      margin-bottom: 30px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .signage-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .signage-item {
+      background: #0a0a0a;
+    }
+
+    /* Glass Wall Signage */
+    .glass-signage {
+      width: 700px;
+      height: 300px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(201, 162, 39, 0.1), inset 0 0 60px rgba(0,0,0,0.5);
+    }
+
+    .glass-signage::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%, rgba(255,255,255,0.05) 100%);
+      pointer-events: none;
+    }
+
+    .glass-signage .logo-icon {
+      width: 80px;
+      height: 80px;
+      border: 2px solid #C9A227;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 0 30px rgba(201, 162, 39, 0.3);
+    }
+
+    .glass-signage .logo-icon span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: #C9A227;
+    }
+
+    .glass-signage .firm-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      color: #FFFFFF;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    .glass-signage .firm-name span {
+      display: block;
+      font-size: 14px;
+      color: #C9A227;
+      letter-spacing: 8px;
+      margin-top: 8px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .glass-signage .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      font-style: italic;
+      margin-top: 15px;
+    }
+
+    /* Marble Wall Signage */
+    .marble-signage {
+      width: 700px;
+      height: 400px;
+      background: linear-gradient(135deg, #E8E4DE 0%, #D4CFC8 50%, #C9C4BC 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+    }
+
+    .marble-signage::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    .marble-signage .content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .marble-signage .logo-icon {
+      width: 90px;
+      height: 90px;
+      border: 3px solid #0A1628;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      background: #FFFFFF;
+    }
+
+    .marble-signage .logo-icon span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 600;
+      color: #0A1628;
+    }
+
+    .marble-signage .firm-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      color: #0A1628;
+      font-weight: 600;
+      letter-spacing: 3px;
+    }
+
+    .marble-signage .firm-name span {
+      display: block;
+      font-size: 16px;
+      color: #8B7355;
+      letter-spacing: 10px;
+      margin-top: 10px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .marble-signage .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: #666;
+      font-style: italic;
+      margin-top: 20px;
+    }
+
+    .marble-signage .address {
+      font-size: 11px;
+      color: #888;
+      margin-top: 25px;
+      letter-spacing: 1px;
+    }
+
+    /* Door Plate */
+    .door-plate {
+      width: 300px;
+      height: 150px;
+      background: linear-gradient(145deg, #0F2137 0%, #0A1628 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      border: 1px solid rgba(201, 162, 39, 0.3);
+    }
+
+    .door-plate .firm-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: #FFFFFF;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .door-plate .firm-name span {
+      display: block;
+      font-size: 8px;
+      color: #C9A227;
+      letter-spacing: 3px;
+      margin-top: 4px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .door-plate .room-info {
+      font-size: 11px;
+      color: #8899AA;
+      margin-top: 15px;
+      text-align: center;
+      border-top: 1px solid rgba(201, 162, 39, 0.3);
+      padding-top: 10px;
+      width: 80%;
+    }
+
+    .door-plate .room-info span {
+      display: block;
+      color: #C9A227;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Office Signage Mockups</h1>
+
+  <div class="signage-container">
+    <!-- Glass Wall Signage -->
+    <div class="signage-item glass-signage">
+      <div class="logo-icon">
+        <span>A&O</span>
+      </div>
+      <div class="firm-name">
+        Adewale & Obinna
+        <span>PARTNERS</span>
+      </div>
+      <div class="tagline">"Excellence in Legal Practice"</div>
+    </div>
+
+    <!-- Marble Wall Signage -->
+    <div class="signage-item marble-signage">
+      <div class="content">
+        <div class="logo-icon">
+          <span>A&O</span>
+        </div>
+        <div class="firm-name">
+          Adewale & Obinna
+          <span>PARTNERS</span>
+        </div>
+        <div class="tagline">"Excellence in Legal Practice"</div>
+        <div class="address">
+          Plot 5, Block A, Victoria Island, Lagos
+        </div>
+      </div>
+    </div>
+
+    <!-- Door Plate -->
+    <div class="signage-item door-plate">
+      <div class="firm-name">
+        Adewale & Obinna
+        <span>PARTNERS</span>
+      </div>
+      <div class="room-info">
+        <span>Boardroom</span>
+        8th Floor
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Adewale & Obinna Partners</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #0A1628;
+      --secondary: #1A2D4A;
+      --accent: #C9A227;
+      --accent-light: #D4AF37;
+      --white: #FFFFFF;
+      --light-grey: #F5F7FA;
+      --text-dark: #1A1A1A;
+      --text-muted: #667788;
+    }
+    body { font-family: 'Montserrat', sans-serif; color: var(--text-dark); line-height: 1.6; }
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(10, 22, 40, 0.95); backdrop-filter: blur(10px);
+      z-index: 1000; padding: 20px 60px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { display: flex; align-items: center; gap: 15px; }
+    .logo-icon {
+      width: 45px; height: 45px; border: 2px solid var(--accent);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon span {
+      font-family: 'Cormorant Garamond', serif; font-size: 16px;
+      font-weight: 600; color: var(--accent);
+    }
+    .logo-text {
+      font-family: 'Cormorant Garamond', serif; font-size: 20px;
+      color: var(--white); font-weight: 600;
+    }
+    .logo-text span { display: block; font-size: 9px; color: var(--accent); letter-spacing: 3px; font-family: 'Montserrat', sans-serif; }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      color: var(--white); text-decoration: none; font-size: 12px;
+      letter-spacing: 1px; font-weight: 500; transition: color 0.3s ease;
+      position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -5px; left: 0;
+      width: 0; height: 2px; background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .cta-btn {
+      background: var(--accent); color: var(--primary); padding: 12px 30px;
+      font-size: 11px; font-weight: 600; letter-spacing: 1px;
+      border: none; cursor: pointer; transition: all 0.3s ease;
+    }
+    .cta-btn:hover { background: var(--accent-light); transform: translateY(-2px); }
+
+    .page-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      padding: 180px 60px 100px; color: var(--white);
+    }
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif; font-size: 56px;
+      font-weight: 600; margin-bottom: 20px;
+    }
+    .page-header p { font-size: 16px; color: rgba(255,255,255,0.7); max-width: 600px; }
+    .breadcrumb { margin-bottom: 20px; font-size: 12px; color: var(--accent); letter-spacing: 2px; }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+
+    .about-section { padding: 80px 60px; background: var(--white); }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-text h2 {
+      font-family: 'Cormorant Garamond', serif; font-size: 42px;
+      color: var(--primary); font-weight: 600; margin-bottom: 25px;
+    }
+    .about-text p { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; }
+    .about-image { height: 450px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); border-radius: 4px; position: relative; }
+    .about-image::before {
+      content: ''; position: absolute; top: 20px; left: 20px; right: 20px; bottom: 20px;
+      border: 1px solid var(--accent); border-radius: 2px;
+    }
+    .about-image-text {
+      position: absolute; bottom: 40px; left: 40px;
+    }
+    .about-image-text span {
+      font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--white); font-weight: 600;
+    }
+
+    .values-section { padding: 80px 60px; background: var(--light-grey); }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-tag { font-size: 12px; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; font-weight: 500; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: 42px; color: var(--primary); font-weight: 600; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .value-card { background: var(--white); padding: 40px; text-align: center; transition: all 0.4s ease; }
+    .value-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+    .value-icon {
+      width: 70px; height: 70px; margin: 0 auto 25px;
+      border: 2px solid var(--accent); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; color: var(--accent);
+    }
+    .value-card h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 24px;
+      color: var(--primary); font-weight: 600; margin-bottom: 15px;
+    }
+    .value-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+    .milestones { padding: 80px 60px; background: var(--white); }
+    .milestone-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+    .milestone-item { text-align: center; padding: 30px; border-left: 1px solid rgba(0,0,0,0.1); }
+    .milestone-item:first-child { border-left: none; }
+    .milestone-year {
+      font-family: 'Cormorant Garamond', serif; font-size: 48px;
+      color: var(--accent); font-weight: 600;
+    }
+    .milestone-text { font-size: 14px; color: var(--text-muted); margin-top: 10px; }
+
+    .footer { background: var(--primary); padding: 60px; color: var(--white); }
+    .footer-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; }
+    .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 20px; line-height: 1.7; }
+    .footer-column h4 { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; margin-bottom: 25px; color: var(--accent); }
+    .footer-column ul { list-style: none; }
+    .footer-column li { margin-bottom: 12px; }
+    .footer-column a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; transition: color 0.3s ease; }
+    .footer-column a:hover { color: var(--accent); }
+    .footer-bottom { max-width: 1400px; margin: 40px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.4); }
+
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .values-grid, .milestone-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .page-header { padding: 150px 30px 60px; }
+      .about-section, .values-section, .milestones { padding: 60px 30px; }
+      .values-grid, .milestone-grid { grid-template-columns: 1fr; }
+      .footer-content { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><span>A&O</span></div>
+      <div class="logo-text">Adewale & Obinna<span>PARTNERS</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+      <li><a href="practice-areas.html">Practice Areas</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html"><button class="cta-btn">FREE CONSULTATION</button></a>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">HOME</a> / ABOUT US</p>
+      <h1>A Legacy of Legal Excellence</h1>
+      <p>For over two decades, we have been the trusted legal partners for leading corporations across Africa and beyond.</p>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>Our Story</h2>
+          <p>Founded in 1998 by two visionary legal minds, Adewale & Obinna Partners began as a boutique law firm with a singular mission: to provide world-class legal services that rival international firms while maintaining deep roots in the Nigerian legal landscape.</p>
+          <p>Today, we stand as one of Nigeria's most respected corporate law firms, with a team of over 50 legal professionals serving clients across the continent. Our journey from a small practice to a full-service law firm reflects our unwavering commitment to excellence, integrity, and client success.</p>
+          <p>We have grown alongside Africa's economic emergence, advising on landmark transactions and complex disputes that have shaped the business landscape. Our team combines international legal expertise with invaluable local knowledge, enabling us to deliver solutions that work in the unique African context.</p>
+        </div>
+        <div class="about-image">
+          <div class="about-image-text">
+            <span>Established 1998</span>
+            <p style="color: var(--accent); font-size: 11px; letter-spacing: 2px; margin-top: 5px;">25+ YEARS OF EXCELLENCE</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="values-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">What Drives Us</p>
+        <h2 class="section-title">Our Core Values</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">⚖</div>
+          <h3>Integrity</h3>
+          <p>We uphold the highest ethical standards in everything we do, earning the trust of our clients through transparency and honest counsel.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">★</div>
+          <h3>Excellence</h3>
+          <p>We pursue perfection in legal representation, continuously upgrading our skills and staying ahead of legal developments.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">◆</div>
+          <h3>Innovation</h3>
+          <p>We embrace creative solutions to complex legal challenges, finding novel approaches that deliver results for our clients.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="milestones">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Our Journey</p>
+        <h2 class="section-title">Key Milestones</h2>
+      </div>
+      <div class="milestone-grid">
+        <div class="milestone-item">
+          <div class="milestone-year">1998</div>
+          <div class="milestone-text">Firm founded in Lagos</div>
+        </div>
+        <div class="milestone-item">
+          <div class="milestone-year">2005</div>
+          <div class="milestone-text">First SAN conferred</div>
+        </div>
+        <div class="milestone-item">
+          <div class="milestone-year">2012</div>
+          <div class="milestone-text">Opened Abuja office</div>
+        </div>
+        <div class="milestone-item">
+          <div class="milestone-year">2018</div>
+          <div class="milestone-text">ISO 9001 Certification</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon"><span>A&O</span></div>
+          <div class="logo-text">Adewale & Obinna<span>PARTNERS</span></div>
+        </div>
+        <p>Premier corporate law firm providing world-class legal services to clients across Africa and beyond.</p>
+      </div>
+      <div class="footer-column">
+        <h4>Practice Areas</h4>
+        <ul>
+          <li><a href="practice-areas.html">Corporate Law</a></li>
+          <li><a href="practice-areas.html">Energy & Natural Resources</a></li>
+          <li><a href="practice-areas.html">Finance & Banking</a></li>
+          <li><a href="practice-areas.html">Dispute Resolution</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Contact</h4>
+        <ul>
+          <li>Plot 5, Block A</li>
+          <li>Victoria Island, Lagos</li>
+          <li>+234 1 234 5678</li>
+          <li>info@adewaleobinna.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Adewale & Obinna Partners. All Rights Reserved.</p>
+      <p>Lagos • Abuja • Port Harcourt</p>
+    </div>
+  </footer>
+</body>
+</html>

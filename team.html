@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Team | Adewale & Obinna Partners</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #0A1628;
+      --secondary: #1A2D4A;
+      --accent: #C9A227;
+      --accent-light: #D4AF37;
+      --white: #FFFFFF;
+      --light-grey: #F5F7FA;
+      --text-dark: #1A1A1A;
+      --text-muted: #667788;
+    }
+    body { font-family: 'Montserrat', sans-serif; color: var(--text-dark); line-height: 1.6; }
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(10, 22, 40, 0.95); backdrop-filter: blur(10px);
+      z-index: 1000; padding: 20px 60px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { display: flex; align-items: center; gap: 15px; }
+    .logo-icon {
+      width: 45px; height: 45px; border: 2px solid var(--accent);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon span {
+      font-family: 'Cormorant Garamond', serif; font-size: 16px;
+      font-weight: 600; color: var(--accent);
+    }
+    .logo-text {
+      font-family: 'Cormorant Garamond', serif; font-size: 20px;
+      color: var(--white); font-weight: 600;
+    }
+    .logo-text span { display: block; font-size: 9px; color: var(--accent); letter-spacing: 3px; font-family: 'Montserrat', sans-serif; }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      color: var(--white); text-decoration: none; font-size: 12px;
+      letter-spacing: 1px; font-weight: 500; transition: color 0.3s ease;
+      position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -5px; left: 0;
+      width: 0; height: 2px; background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .cta-btn {
+      background: var(--accent); color: var(--primary); padding: 12px 30px;
+      font-size: 11px; font-weight: 600; letter-spacing: 1px;
+      border: none; cursor: pointer; transition: all 0.3s ease;
+    }
+    .cta-btn:hover { background: var(--accent-light); transform: translateY(-2px); }
+
+    .page-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      padding: 180px 60px 100px; color: var(--white);
+    }
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif; font-size: 56px;
+      font-weight: 600; margin-bottom: 20px;
+    }
+    .page-header p { font-size: 16px; color: rgba(255,255,255,0.7); max-width: 600px; }
+    .breadcrumb { margin-bottom: 20px; font-size: 12px; color: var(--accent); letter-spacing: 2px; }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+
+    .team-section { padding: 80px 60px; background: var(--light-grey); }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-tag { font-size: 12px; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; font-weight: 500; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: 42px; color: var(--primary); font-weight: 600; }
+
+    .partners-section { padding: 80px 60px; background: var(--white); }
+    .partners-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 50px; }
+    .partner-card {
+      background: var(--light-grey); padding: 40px; display: flex; gap: 30px;
+      transition: all 0.4s ease;
+    }
+    .partner-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+    .partner-image {
+      width: 150px; height: 180px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .partner-image img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .partner-image span {
+      font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--accent); font-weight: 600;
+    }
+    .partner-info h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 26px;
+      color: var(--primary); font-weight: 600; margin-bottom: 5px;
+    }
+    .partner-title { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 15px; }
+    .partner-bio { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 15px; }
+    .partner-spec { font-size: 12px; color: var(--text-dark); }
+    .partner-spec strong { color: var(--primary); }
+    .partner-email { font-size: 12px; color: var(--accent); margin-top: 10px; }
+
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+    .team-card {
+      background: var(--white); text-align: center; transition: all 0.4s ease;
+      border-bottom: 3px solid transparent;
+    }
+    .team-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); border-bottom-color: var(--accent); }
+    .team-image {
+      height: 200px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .team-image span {
+      font-family: 'Cormorant Garamond', serif; font-size: 36px; color: var(--accent); font-weight: 600;
+    }
+    .team-info { padding: 25px; }
+    .team-info h4 {
+      font-family: 'Cormorant Garamond', serif; font-size: 20px;
+      color: var(--primary); font-weight: 600; margin-bottom: 5px;
+    }
+    .team-title { font-size: 12px; color: var(--accent); margin-bottom: 10px; }
+    .team-spec { font-size: 12px; color: var(--text-muted); }
+
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      padding: 80px 60px; text-align: center; color: var(--white);
+    }
+    .cta-section h2 {
+      font-family: 'Cormorant Garamond', serif; font-size: 42px;
+      font-weight: 600; margin-bottom: 20px;
+    }
+    .cta-section p { font-size: 16px; color: rgba(255,255,255,0.7); margin-bottom: 30px; }
+    .btn-primary {
+      display: inline-block; background: var(--accent); color: var(--primary);
+      padding: 14px 35px; font-size: 12px; font-weight: 600; letter-spacing: 1px;
+      text-decoration: none; transition: all 0.3s ease;
+    }
+    .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); }
+
+    .footer { background: var(--primary); padding: 60px; color: var(--white); }
+    .footer-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; }
+    .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 20px; line-height: 1.7; }
+    .footer-column h4 { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; margin-bottom: 25px; color: var(--accent); }
+    .footer-column ul { list-style: none; }
+    .footer-column li { margin-bottom: 12px; }
+    .footer-column a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; transition: color 0.3s ease; }
+    .footer-column a:hover { color: var(--accent); }
+    .footer-bottom { max-width: 1400px; margin: 40px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.4); }
+
+    @media (max-width: 1024px) {
+      .partners-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .page-header { padding: 150px 30px 60px; }
+      .team-section, .partners-section, .cta-section { padding: 60px 30px; }
+      .partner-card { flex-direction: column; text-align: center; }
+      .partner-image { margin: 0 auto; }
+      .team-grid { grid-template-columns: 1fr; }
+      .footer-content { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><span>A&O</span></div>
+      <div class="logo-text">Adewale & Obinna<span>PARTNERS</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="practice-areas.html">Practice Areas</a></li>
+      <li><a href="team.html" class="active">Team</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html"><button class="cta-btn">FREE CONSULTATION</button></a>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">HOME</a> / OUR TEAM</p>
+      <h1>Meet Our Team</h1>
+      <p>Our attorneys combine decades of experience with deep expertise across all major practice areas.</p>
+    </div>
+  </section>
+
+  <section class="partners-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Leadership</p>
+        <h2 class="section-title">Founding Partners</h2>
+      </div>
+      <div class="partners-grid">
+        <div class="partner-card">
+          <div class="partner-image"><img src="ao.png" alt="Dr. Adewale Adeyemi"></div>
+          <div class="partner-info">
+            <h3>Dr. Adewale Adeyemi</h3>
+            <p class="partner-title">Senior Advocate of Nigeria (SAN)</p>
+            <p class="partner-bio">Founding Partner with over 30 years of experience in corporate law and dispute resolution. Has represented Fortune 500 companies in landmark transactions across Africa.</p>
+            <p class="partner-spec"><strong>Specializations:</strong> Corporate Law, M&A, Dispute Resolution</p>
+            <p class="partner-email">a.adeyemi@adewaleobinna.com</p>
+          </div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-image"><img src="ao.png" alt="Prof. Obinna Okonkwo"></div>
+          <div class="partner-info">
+            <h3>Prof. Obinna Okonkwo</h3>
+            <p class="partner-title">Senior Advocate of Nigeria (SAN)</p>
+            <p class="partner-bio">Co-Founding Partner and leading expert in energy law. Former professor of law at University of Lagos, author of several books on Nigerian oil and gas law.</p>
+            <p class="partner-spec"><strong>Specializations:</strong> Energy Law, Finance, Regulatory Advisory</p>
+            <p class="partner-email">o.okonkwo@adewaleobinna.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="team-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Our Professionals</p>
+        <h2 class="section-title">Senior Associates & Counsel</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-image"><span>EM</span></div>
+          <div class="team-info">
+            <h4>Elizabeth Mensah</h4>
+            <p class="team-title">Partner</p>
+            <p class="team-spec">Banking & Finance</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-image"><span>JC</span></div>
+          <div class="team-info">
+            <h4>James Chukwuma</h4>
+            <p class="team-title">Partner</p>
+            <p class="team-spec">Dispute Resolution</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-image"><span>SO</span></div>
+          <div class="team-info">
+            <h4>Sarah Okafor</h4>
+            <p class="team-title">Senior Associate</p>
+            <p class="team-spec">Corporate Law</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-image"><span>MO</span></div>
+          <div class="team-info">
+            <h4>Michael Odunayo</h4>
+            <p class="team-title">Senior Associate</p>
+            <p class="team-spec">Energy & Natural Resources</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-image"><span>AN</span></div>
+          <div class="team-info">
+            <h4>Amara Nwosu</h4>
+            <p class="team-title">Associate</p>
+            <p class="team-spec">Corporate Governance</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-image"><span>DT</span></div>
+          <div class="team-info">
+            <h4>David Tolu</h4>
+            <p class="team-title">Associate</p>
+            <p class="team-spec">Litigation</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-image"><span>FR</span></div>
+          <div class="team-info">
+            <h4>Fatima Rahman</h4>
+            <p class="team-title">Associate</p>
+            <p class="team-spec">Banking & Finance</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-image"><span>KO</span></div>
+          <div class="team-info">
+            <h4>Ken Obi</h4>
+            <p class="team-title">Associate</p>
+            <p class="team-spec">Energy Law</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>Work With Our Team</h2>
+      <p>Our experienced attorneys are ready to help you navigate complex legal challenges.</p>
+      <a href="contact.html" class="btn-primary">SCHEDULE A CONSULTATION</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon"><span>A&O</span></div>
+          <div class="logo-text">Adewale & Obinna<span>PARTNERS</span></div>
+        </div>
+        <p>Premier corporate law firm providing world-class legal services to clients across Africa and beyond.</p>
+      </div>
+      <div class="footer-column">
+        <h4>Practice Areas</h4>
+        <ul>
+          <li><a href="practice-areas.html">Corporate Law</a></li>
+          <li><a href="practice-areas.html">Energy & Natural Resources</a></li>
+          <li><a href="practice-areas.html">Finance & Banking</a></li>
+          <li><a href="practice-areas.html">Dispute Resolution</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Contact</h4>
+        <ul>
+          <li>Plot 5, Block A</li>
+          <li>Victoria Island, Lagos</li>
+          <li>+234 1 234 5678</li>
+          <li>info@adewaleobinna.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Adewale & Obinna Partners. All Rights Reserved.</p>
+      <p>Lagos • Abuja • Port Harcourt</p>
+    </div>
+  </footer>
+</body>
+</html>

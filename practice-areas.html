@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Areas | Adewale & Obinna Partners</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #0A1628;
+      --secondary: #1A2D4A;
+      --accent: #C9A227;
+      --accent-light: #D4AF37;
+      --white: #FFFFFF;
+      --light-grey: #F5F7FA;
+      --text-dark: #1A1A1A;
+      --text-muted: #667788;
+    }
+    body { font-family: 'Montserrat', sans-serif; color: var(--text-dark); line-height: 1.6; }
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(10, 22, 40, 0.95); backdrop-filter: blur(10px);
+      z-index: 1000; padding: 20px 60px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { display: flex; align-items: center; gap: 15px; }
+    .logo-icon {
+      width: 45px; height: 45px; border: 2px solid var(--accent);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon span {
+      font-family: 'Cormorant Garamond', serif; font-size: 16px;
+      font-weight: 600; color: var(--accent);
+    }
+    .logo-text {
+      font-family: 'Cormorant Garamond', serif; font-size: 20px;
+      color: var(--white); font-weight: 600;
+    }
+    .logo-text span { display: block; font-size: 9px; color: var(--accent); letter-spacing: 3px; font-family: 'Montserrat', sans-serif; }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      color: var(--white); text-decoration: none; font-size: 12px;
+      letter-spacing: 1px; font-weight: 500; transition: color 0.3s ease;
+      position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -5px; left: 0;
+      width: 0; height: 2px; background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .cta-btn {
+      background: var(--accent); color: var(--primary); padding: 12px 30px;
+      font-size: 11px; font-weight: 600; letter-spacing: 1px;
+      border: none; cursor: pointer; transition: all 0.3s ease;
+    }
+    .cta-btn:hover { background: var(--accent-light); transform: translateY(-2px); }
+
+    .page-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      padding: 180px 60px 100px; color: var(--white);
+    }
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif; font-size: 56px;
+      font-weight: 600; margin-bottom: 20px;
+    }
+    .page-header p { font-size: 16px; color: rgba(255,255,255,0.7); max-width: 600px; }
+    .breadcrumb { margin-bottom: 20px; font-size: 12px; color: var(--accent); letter-spacing: 2px; }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+
+    .practice-section { padding: 80px 60px; background: var(--white); }
+    .practice-section:nth-child(even) { background: var(--light-grey); }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .practice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .practice-grid.reverse .practice-content { order: 2; }
+    .practice-grid.reverse .practice-image { order: 1; }
+
+    .practice-content h2 {
+      font-family: 'Cormorant Garamond', serif; font-size: 36px;
+      color: var(--primary); font-weight: 600; margin-bottom: 20px;
+    }
+    .practice-content > p { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 25px; }
+    .practice-list { list-style: none; margin-bottom: 30px; }
+    .practice-list li {
+      padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.1);
+      font-size: 14px; color: var(--text-dark); display: flex; align-items: center; gap: 15px;
+    }
+    .practice-list li::before {
+      content: '◆'; color: var(--accent); font-size: 8px;
+    }
+    .practice-list li:last-child { border-bottom: none; }
+
+    .practice-image {
+      height: 400px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 4px; position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .practice-image-icon {
+      width: 100px; height: 100px; border: 2px solid var(--accent);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+    .practice-image-icon svg { width: 40px; height: 40px; stroke: var(--accent); fill: none; }
+
+    .btn-primary {
+      display: inline-block; background: var(--accent); color: var(--primary);
+      padding: 14px 35px; font-size: 12px; font-weight: 600; letter-spacing: 1px;
+      text-decoration: none; transition: all 0.3s ease;
+    }
+    .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); }
+
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      padding: 80px 60px; text-align: center; color: var(--white);
+    }
+    .cta-section h2 {
+      font-family: 'Cormorant Garamond', serif; font-size: 42px;
+      font-weight: 600; margin-bottom: 20px;
+    }
+    .cta-section p { font-size: 16px; color: rgba(255,255,255,0.7); margin-bottom: 30px; }
+
+    .footer { background: var(--primary); padding: 60px; color: var(--white); }
+    .footer-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; }
+    .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 20px; line-height: 1.7; }
+    .footer-column h4 { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; margin-bottom: 25px; color: var(--accent); }
+    .footer-column ul { list-style: none; }
+    .footer-column li { margin-bottom: 12px; }
+    .footer-column a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; transition: color 0.3s ease; }
+    .footer-column a:hover { color: var(--accent); }
+    .footer-bottom { max-width: 1400px; margin: 40px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.4); }
+
+    @media (max-width: 1024px) {
+      .practice-grid { grid-template-columns: 1fr; gap: 40px; }
+      .practice-grid.reverse .practice-content { order: 1; }
+      .practice-grid.reverse .practice-image { order: 2; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .page-header { padding: 150px 30px 60px; }
+      .practice-section, .cta-section { padding: 60px 30px; }
+      .footer-content { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><span>A&O</span></div>
+      <div class="logo-text">Adewale & Obinna<span>PARTNERS</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="practice-areas.html" class="active">Practice Areas</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html"><button class="cta-btn">FREE CONSULTATION</button></a>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">HOME</a> / PRACTICE AREAS</p>
+      <h1>Our Practice Areas</h1>
+      <p>Comprehensive legal services across key sectors, delivered by experts who understand the African business landscape.</p>
+    </div>
+  </section>
+
+  <section class="practice-section">
+    <div class="container">
+      <div class="practice-grid">
+        <div class="practice-content">
+          <h2>Corporate Law</h2>
+          <p>Our corporate law practice provides end-to-end legal support for businesses operating in Nigeria and across Africa. We combine deep regulatory knowledge with practical commercial insight.</p>
+          <ul class="practice-list">
+            <li>Business formation and registration</li>
+            <li>Mergers and acquisitions</li>
+            <li>Corporate governance and compliance</li>
+            <li>Joint ventures and strategic partnerships</li>
+            <li>Regulatory advisory services</li>
+            <li>Contract drafting and negotiation</li>
+          </ul>
+          <a href="contact.html" class="btn-primary">REQUEST CONSULTATION</a>
+        </div>
+        <div class="practice-image">
+          <div class="practice-image-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5">
+              <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="practice-section">
+    <div class="container">
+      <div class="practice-grid reverse">
+        <div class="practice-content">
+          <h2>Energy & Natural Resources</h2>
+          <p>With deep expertise in Nigeria's oil and gas sector, we provide comprehensive legal services for energy projects throughout Africa.</p>
+          <ul class="practice-list">
+            <li>Oil and gas upstream transactions</li>
+            <li>Power generation and renewables</li>
+            <li>Mining and mineral rights</li>
+            <li>Energy regulatory compliance</li>
+            <li>Project financing for energy assets</li>
+            <li>Environmental and land use</li>
+          </ul>
+          <a href="contact.html" class="btn-primary">REQUEST CONSULTATION</a>
+        </div>
+        <div class="practice-image">
+          <div class="practice-image-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5">
+              <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="practice-section">
+    <div class="container">
+      <div class="practice-grid">
+        <div class="practice-content">
+          <h2>Finance & Banking</h2>
+          <p>Our finance practice advises leading financial institutions and corporations on complex transactions across Africa's capital markets.</p>
+          <ul class="practice-list">
+            <li>Project finance</li>
+            <li>Capital markets transactions</li>
+            <li>Debt restructuring and insolvency</li>
+            <li>Financial regulatory advisory</li>
+            <li>Banking and lending transactions</li>
+            <li>Asset finance</li>
+          </ul>
+          <a href="contact.html" class="btn-primary">REQUEST CONSULTATION</a>
+        </div>
+        <div class="practice-image">
+          <div class="practice-image-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5">
+              <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="practice-section">
+    <div class="container">
+      <div class="practice-grid reverse">
+        <div class="practice-content">
+          <h2>Dispute Resolution</h2>
+          <p>Our dispute resolution team has a proven track record in handling complex commercial disputes across Nigerian and international forums.</p>
+          <ul class="practice-list">
+            <li>Commercial litigation</li>
+            <li>International arbitration</li>
+            <li>Mediation and negotiation</li>
+            <li>Employment disputes</li>
+            <li>Regulatory enforcement</li>
+            <li>Debt recovery</li>
+          </ul>
+          <a href="contact.html" class="btn-primary">REQUEST CONSULTATION</a>
+        </div>
+        <div class="practice-image">
+          <div class="practice-image-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5">
+              <path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Discuss Your Legal Needs?</h2>
+      <p>Our team of experienced attorneys is ready to provide the expert legal counsel your business deserves.</p>
+      <a href="contact.html" class="btn-primary">SCHEDULE A CONSULTATION</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon"><span>A&O</span></div>
+          <div class="logo-text">Adewale & Obinna<span>PARTNERS</span></div>
+        </div>
+        <p>Premier corporate law firm providing world-class legal services to clients across Africa and beyond.</p>
+      </div>
+      <div class="footer-column">
+        <h4>Practice Areas</h4>
+        <ul>
+          <li><a href="practice-areas.html">Corporate Law</a></li>
+          <li><a href="practice-areas.html">Energy & Natural Resources</a></li>
+          <li><a href="practice-areas.html">Finance & Banking</a></li>
+          <li><a href="practice-areas.html">Dispute Resolution</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Contact</h4>
+        <ul>
+          <li>Plot 5, Block A</li>
+          <li>Victoria Island, Lagos</li>
+          <li>+234 1 234 5678</li>
+          <li>info@adewaleobinna.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Adewale & Obinna Partners. All Rights Reserved.</p>
+      <p>Lagos • Abuja • Port Harcourt</p>
+    </div>
+  </footer>
+</body>
+</html>

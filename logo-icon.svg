@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4AF37"/>
+      <stop offset="50%" style="stop-color:#C9A227"/>
+      <stop offset="100%" style="stop-color:#AA8B1F"/>
+    </linearGradient>
+    <linearGradient id="navyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0F2137"/>
+      <stop offset="100%" style="stop-color:#0A1628"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="95" fill="url(#navyGradient)"/>
+
+  <!-- Inner Ring -->
+  <circle cx="100" cy="100" r="85" fill="none" stroke="url(#goldGradient)" stroke-width="2"/>
+
+  <!-- Abstract Pillar Logo -->
+  <g transform="translate(55, 45)">
+    <!-- Left Pillar -->
+    <rect x="0" y="0" width="16" height="100" fill="url(#goldGradient)" rx="2"/>
+    <!-- Right Pillar -->
+    <rect x="64" y="0" width="16" height="100" fill="url(#goldGradient)" rx="2"/>
+    <!-- Center - Scales of Justice -->
+    <circle cx="40" cy="18" r="10" fill="url(#goldGradient)"/>
+    <rect x="25" y="32" width="30" height="4" fill="url(#goldGradient)" rx="2"/>
+    <!-- Balance beam -->
+    <rect x="10" y="38" width="60" height="3" fill="url(#goldGradient)" rx="1"/>
+    <!-- Chains -->
+    <line x1="18" y1="41" x2="18" y2="55" stroke="url(#goldGradient)" stroke-width="2"/>
+    <line x1="62" y1="41" x2="62" y2="55" stroke="url(#goldGradient)" stroke-width="2"/>
+    <!-- Scale pans -->
+    <path d="M13 55 Q18 65 23 55" fill="url(#goldGradient)"/>
+    <path d="M57 55 Q62 65 67 55" fill="url(#goldGradient)"/>
+  </g>
+
+  <!-- A&O Text -->
+  <text x="100" y="175" font-family="Cormorant Garamond, Georgia, serif" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="600">A&amp;O</text>
+</svg>
